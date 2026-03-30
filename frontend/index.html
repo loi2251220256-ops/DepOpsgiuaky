@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Mini App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-content">
+        <h1>DevOps Mini Project</h1>
+        <div class="status-indicator">
+          <span id="healthStatus" class="status-dot"></span>
+          <span id="healthText">Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <ul>
+        <li><a href="#" class="nav-link active" onclick="showPage('home')">Trang chủ</a></li>
+        <li><a href="#" class="nav-link" onclick="showPage('about')">Giới thiệu</a></li>
+        <li><a href="#" class="nav-link" onclick="showPage('students')">Danh sách sinh viên</a></li>
+        <li><a href="#" class="nav-link" onclick="showPage('form')">Thêm sinh viên</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Home Page -->
+      <section id="home" class="page active">
+        <div class="welcome-card">
+          <h2>Chào mừng đến với DevOps Mini Project</h2>
+          <p>Đây là ứng dụng quản lý sinh viên được xây dựng với:</p>
+          <ul class="tech-stack">
+            <li>Backend: Node.js + Express</li>
+            <li>Frontend: HTML + CSS + JavaScript</li>
+            <li>Database: MySQL</li>
+            <li>Containerization: Docker & Docker Compose</li>
+          </ul>
+          <p class="intro-text">Ứng dụng này được phát triển như một phần của dự án DevOps để học tập và thực hành.</p>
+        </div>
+      </section>
+
+      <!-- About Page -->
+      <section id="about" class="page">
+        <div class="about-card">
+          <h2>Thông tin ứng dụng</h2>
+          <div id="appInfo" class="info-table">
+            <p>Đang tải thông tin...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Students List Page -->
+      <section id="students" class="page">
+        <h2>Danh sách sinh viên</h2>
+        <div id="studentsList" class="students-container">
+          <p>Đang tải danh sách...</p>
+        </div>
+      </section>
+
+      <!-- Add Student Form Page -->
+      <section id="form" class="page">
+        <h2>Thêm sinh viên mới</h2>
+        <form id="studentForm" class="form-container" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="name">Họ tên:</label>
+            <input type="text" id="name" name="name" required placeholder="Nhập họ tên">
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="Nhập email">
+          </div>
+          <div class="form-group">
+            <label for="class">Lớp:</label>
+            <input type="text" id="class" name="class" placeholder="Nhập lớp" value="C5">
+          </div>
+          <button type="submit" class="btn-primary">Thêm sinh viên</button>
+        </form>
+        <div id="formMessage" class="message"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2024 DevOps Mini Project | Class C5</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
