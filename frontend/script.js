@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000';
+const API_URL = ''; // Use relative URLs through Nginx proxy
 
 // Initialize app on page load
 document.addEventListener('DOMContentLoaded', () => {
@@ -63,20 +63,26 @@ function showPage(pageName) {
   }
 }
 
-// Load About Information
+// Load About Information with Student Info
 async function loadAboutInfo() {
   const appInfo = document.getElementById('appInfo');
   try {
-    const response = await fetch(`${API_URL}/about`);
+    const response = await fetch(`/about`);
     const data = await response.json();
     
     let infoHTML = `
-      <div style="text-align: left; padding: 20px;">
+      <div class="student-info-box">
+        <h3>🎓 Thông tin sinh viên</h3>
+        <p><span class="label">Họ tên:</span> ${data.student_info.name}</p>
+        <p><span class="label">Mã số sinh viên:</span> ${data.student_info.student_id}</p>
+        <p><span class="label">Lớp:</span> ${data.student_info.class}</p>
+      </div>
+
+      <div style="padding: 20px 0;">
         <p><span class="label">App Name:</span> ${data.app_name}</p>
         <p><span class="label">Version:</span> ${data.version}</p>
         <p><span class="label">Description:</span> ${data.description}</p>
         <p><span class="label">Author:</span> ${data.author}</p>
-        <p><span class="label">Class:</span> ${data.class}</p>
         
         <h3 style="margin-top: 20px; color: #2c3e50;">Available Endpoints:</h3>
         <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
@@ -116,7 +122,7 @@ async function loadAboutInfo() {
 async function loadStudentsList() {
   const studentsList = document.getElementById('studentsList');
   try {
-    const response = await fetch(`${API_URL}/api/students`);
+    const response = await fetch(`/api/students`);
     const students = await response.json();
     
     if (students.length === 0) {
@@ -156,7 +162,7 @@ async function handleFormSubmit(event) {
   }
   
   try {
-    const response = await fetch(`${API_URL}/api/students`, {
+    const response = await fetch(`/api/students`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

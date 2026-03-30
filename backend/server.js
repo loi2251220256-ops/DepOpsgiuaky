@@ -25,8 +25,13 @@ app.get('/about', (req, res) => {
     app_name: APP_NAME,
     version: '1.0.0',
     description: 'DevOps Mini Project - Backend API',
-    author: 'DevOps Team',
-    class: 'C5',
+    student_info: {
+      name: 'Nguyễn Công Lợi',
+      student_id: '2251220256',
+      class: '22CT2'
+    },
+    author: 'Nguyễn Công Lợi',
+    class: '22CT2',
     endpoints: [
       {
         method: 'GET',

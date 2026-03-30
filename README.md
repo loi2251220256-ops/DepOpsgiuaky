@@ -38,9 +38,9 @@ Làm một nhân (một sinh viên 1 bài)
 
 **3.1. Trang thông tin cá nhân**
 - Trang chủ:
-  - Tên sinh viên
-  - Mã số sinh viên
-  - Lớp
+  - Tên sinh viên: Nguyễn Công Lợi
+  - Mã số sinh viên: 2251220256
+  - Lớp: 22CT2
   - Cần ảnh chup màn hình trang này khi app đang chạy
 
 **3.2. Health Check**
@@ -87,7 +87,7 @@ Làm một nhân (một sinh viên 1 bài)
 
 **1.1. Cấu trúc file tài liệu:**
 - Phần A: Thông tin chung
-  - Thông tin sinh viên
+  - Thông tin sinh viên: Nguyễn Công Lợi - 2251220256 - Lớp 22CT2
   - Giới thiệu ứng dụng (mục đích, người dùng, phạm vi)
   - Tính năng
   - Use cases
@@ -139,9 +139,9 @@ docker-compose up -d
 ```
 
 Truy cập ứng dụng:
-- Frontend: http://localhost:80
-- Backend API: http://localhost:3000
-- Health Check: http://localhost:3000/health
+- Frontend: http://localhost:8082
+- Backend API: http://localhost:3001
+- Health Check: http://localhost:3001/health
 
 ### 4. Chạy Local (không dùng Docker)
 
@@ -208,8 +208,13 @@ Response: {
   "app_name": "DevOps-Mini-App",
   "version": "1.0.0",
   "description": "DevOps Mini Project - Backend API",
-  "author": "DevOps Team",
-  "class": "C5",
+  "student_info": {
+    "name": "Nguyễn Công Lợi",
+    "student_id": "2251220256",
+    "class": "22CT2"
+  },
+  "author": "Nguyễn Công Lợi",
+  "class": "22CT2",
   "endpoints": [...]
 }
 ```
@@ -256,73 +261,13 @@ Body: {
 
 ---
 
-## VII. Docker Commands
+## VII. Student Information
 
-### Build Images
-```bash
-docker-compose build
-```
-
-### Start Services
-```bash
-docker-compose up -d
-```
-
-### Stop Services
-```bash
-docker-compose down
-```
-
-### View Logs
-```bash
-docker-compose logs -f backend
-docker-compose logs -f frontend
-docker-compose logs -f mysql
-```
-
-### Push to Docker Hub
-```bash
-docker tag devops-app-backend <username>/devops-app-backend:1.0
-docker tag devops-app-frontend <username>/devops-app-frontend:1.0
-
-docker push <username>/devops-app-backend:1.0
-docker push <username>/devops-app-frontend:1.0
-```
+**Sinh viên thực hiện:**
+- **Họ tên:** Nguyễn Công Lợi
+- **Mã số SV:** 2251220256
+- **Lớp:** 22CT2
 
 ---
 
-## VIII. Troubleshooting
-
-### Frontend không kết nối được Backend
-- Kiểm tra CORS configuration
-- Kiểm tra Backend có chạy: `curl http://localhost:3000/health`
-- Kiểm tra network trong Docker: `docker network ls`
-
-### Database connection error
-- Kiểm tra credentials trong .env
-- Kiểm tra MySQL container chạy: `docker ps | grep mysql`
-- Kiểm tra log: `docker logs devops_mysql`
-
-### Port conflict
-- Thay đổi port trong docker-compose.yml
-- Kill process: `lsof -i :3000` hoặc `netstat -ano | findstr 3000`
-
----
-
-## IX. Technologies
-
-- **Backend:** Node.js, Express.js
-- **Frontend:** HTML5, CSS3, JavaScript
-- **Database:** MySQL 8.0
-- **Containerization:** Docker, Docker Compose
-- **Version Control:** Git
-
----
-
-## X. Contact & Support
-
-Dành cho mục đích học tập và thực hành DevOps.
-
----
-
-**Last Updated:** March 30, 2024
+**Last Updated:** March 30, 2026

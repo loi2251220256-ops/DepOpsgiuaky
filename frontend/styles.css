@@ -195,22 +195,29 @@ main {
 }
 
 /* About Card */
-.about-card,
-.form-container {
+.about-card {
   background: var(--light-bg);
   padding: 30px;
   border-radius: 8px;
   margin-top: 20px;
 }
 
-.about-card h2,
-.form-container h2 {
+.about-card h2 {
   color: var(--primary-color);
   margin-bottom: 20px;
 }
 
 .info-table {
   text-align: left;
+}
+
+.student-info-box {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border-left: 5px solid var(--secondary-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .info-table p {
@@ -221,6 +228,11 @@ main {
 
 .info-table p:last-child {
   border-bottom: none;
+}
+
+.label {
+  font-weight: bold;
+  color: var(--secondary-color);
 }
 
 /* Students List */
@@ -260,6 +272,18 @@ main {
 }
 
 /* Form */
+.form-container {
+  background: var(--light-bg);
+  padding: 30px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.form-container h2 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
 .form-group {
   margin-bottom: 20px;
 }
