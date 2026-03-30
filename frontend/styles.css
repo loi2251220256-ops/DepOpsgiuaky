@@ -211,28 +211,159 @@ main {
   text-align: left;
 }
 
-.student-info-box {
-  background: white;
-  padding: 25px;
-  border-radius: 8px;
+.student-info-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 40px;
+  align-items: start;
+}
+
+.student-info-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  color: white;
+  text-align: center;
+}
+
+.student-info-card h3 {
+  color: #fff;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.student-info-card .info-item {
   margin: 20px 0;
-  border-left: 5px solid var(--secondary-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.info-table p {
-  line-height: 1.8;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.info-table p:last-child {
+.student-info-card .info-item:last-child {
   border-bottom: none;
 }
 
-.label {
+.student-info-card .label {
+  font-size: 0.9em;
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.student-info-card .value {
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.app-info-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  border-left: 5px solid var(--secondary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.app-info-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-size: 1.1em;
+}
+
+.app-info-card p {
+  margin: 10px 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+.app-info-card .label {
   font-weight: bold;
   color: var(--secondary-color);
+  display: inline-block;
+  min-width: 120px;
+}
+
+/* Endpoints Table */
+.endpoints-section {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 2px solid var(--light-bg);
+}
+
+.endpoints-section h3 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-size: 1.2em;
+  text-align: center;
+}
+
+.endpoints-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.endpoints-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.endpoints-table th {
+  padding: 15px 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.endpoints-table td {
+  padding: 12px 20px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.endpoints-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.endpoints-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.endpoints-table .method {
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 0.85em;
+}
+
+.endpoints-table .method.get {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.endpoints-table .method.post {
+  background-color: #cfe2ff;
+  color: #084298;
+}
+
+.endpoints-table .method.put {
+  background-color: #fff3cd;
+  color: #664d03;
+}
+
+.endpoints-table .path {
+  font-family: 'Monaco', 'Courier New', monospace;
+  background-color: #f4f4f4;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #e74c3c;
+  font-size: 0.9em;
 }
 
 /* Students List */

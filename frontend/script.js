@@ -71,37 +71,57 @@ async function loadAboutInfo() {
     const data = await response.json();
     
     let infoHTML = `
-      <div class="student-info-box">
-        <h3>🎓 Thông tin sinh viên</h3>
-        <p><span class="label">Họ tên:</span> ${data.student_info.name}</p>
-        <p><span class="label">Mã số sinh viên:</span> ${data.student_info.student_id}</p>
-        <p><span class="label">Lớp:</span> ${data.student_info.class}</p>
+      <!-- Student Info and App Info Cards -->
+      <div class="student-info-container">
+        <!-- Student Information Card -->
+        <div class="student-info-card">
+          <h3>🎓 Thông Tin Sinh Viên</h3>
+          <div class="info-item">
+            <span class="label">Họ và Tên</span>
+            <span class="value">${data.student_info.name}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Mã Số Sinh Viên</span>
+            <span class="value">${data.student_info.student_id}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Lớp</span>
+            <span class="value">${data.student_info.class}</span>
+          </div>
+        </div>
+
+        <!-- App Information Card -->
+        <div class="app-info-card">
+          <h3>📱 Thông Tin Ứng Dụng</h3>
+          <p><span class="label">App Name:</span> ${data.app_name}</p>
+          <p><span class="label">Version:</span> ${data.version}</p>
+          <p><span class="label">Description:</span> ${data.description}</p>
+          <p><span class="label">Author:</span> ${data.author}</p>
+          <p><span class="label">Class:</span> ${data.class}</p>
+        </div>
       </div>
 
-      <div style="padding: 20px 0;">
-        <p><span class="label">App Name:</span> ${data.app_name}</p>
-        <p><span class="label">Version:</span> ${data.version}</p>
-        <p><span class="label">Description:</span> ${data.description}</p>
-        <p><span class="label">Author:</span> ${data.author}</p>
-        
-        <h3 style="margin-top: 20px; color: #2c3e50;">Available Endpoints:</h3>
-        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+      <!-- API Endpoints Table -->
+      <div class="endpoints-section">
+        <h3>🔗 API Endpoints</h3>
+        <table class="endpoints-table">
           <thead>
-            <tr style="background: #ecf0f1;">
-              <th style="border: 1px solid #bdc3c7; padding: 10px; text-align: left;">Method</th>
-              <th style="border: 1px solid #bdc3c7; padding: 10px; text-align: left;">Path</th>
-              <th style="border: 1px solid #bdc3c7; padding: 10px; text-align: left;">Description</th>
+            <tr>
+              <th>Method</th>
+              <th>Path</th>
+              <th>Description</th>
             </tr>
           </thead>
           <tbody>
     `;
     
     data.endpoints.forEach(endpoint => {
+      const methodClass = endpoint.method.toLowerCase();
       infoHTML += `
         <tr>
-          <td style="border: 1px solid #bdc3c7; padding: 10px; font-weight: bold; color: #3498db;">${endpoint.method}</td>
-          <td style="border: 1px solid #bdc3c7; padding: 10px; font-family: monospace;">${endpoint.path}</td>
-          <td style="border: 1px solid #bdc3c7; padding: 10px;">${endpoint.description}</td>
+          <td><span class="method ${methodClass}">${endpoint.method}</span></td>
+          <td><span class="path">${endpoint.path}</span></td>
+          <td>${endpoint.description}</td>
         </tr>
       `;
     });
@@ -114,7 +134,7 @@ async function loadAboutInfo() {
     
     appInfo.innerHTML = infoHTML;
   } catch (error) {
-    appInfo.innerHTML = `<p style="color: #e74c3c;">Error loading application info: ${error.message}</p>`;
+    appInfo.innerHTML = `<p style="color: #e74c3c; text-align: center; padding: 20px;">Error loading application info: ${error.message}</p>`;
   }
 }
 
